@@ -1,0 +1,540 @@
+```html
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTM Beauty Lounge - Lissage & Soins à Saint-Denis</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Tenor+Sans&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        htm: {
+                            gold: '#C5A028',
+                            dark: '#1C1917',
+                            pearl: '#FDFBF7',
+                            sand: '#E6E2DD'
+                        }
+                    },
+                    fontFamily: {
+                        script: ['"Pinyon Script"', 'cursive'], // Correspond au style du logo
+                        serif: ['"Italiana"', 'serif'],
+                        sans: ['"Tenor Sans"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #C5A028 100%)',
+                        'dark-gradient': 'linear-gradient(to bottom, rgba(28,25,23,0.3), rgba(28,25,23,0.8))'
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-up': 'fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            'from': { opacity: '0', transform: 'translateY(30px)' },
+                            'to': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    },
+                    cursor: {
+                        'ew-resize': 'ew-resize'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities */
+        .text-gold-metallic {
+            background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #C5A028 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .stroke-text {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+            color: transparent;
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-700 { animation-delay: 0.7s; }
+
+        /* Image Reveal Effect */
+        .reveal-img {
+            clip-path: inset(0 100% 0 0);
+            transition: clip-path 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .reveal-img.active {
+            clip-path: inset(0 0 0 0);
+        }
+
+        /* Styles pour le slider Avant/Après */
+        .comparison-slider {
+            position: relative;
+            width: 100%;
+            height: 500px; /* Hauteur ajustable */
+            overflow: hidden;
+            border-radius: 0.5rem;
+        }
+
+        .comparison-slider img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .comparison-before {
+            width: 50%; /* Largeur initiale */
+            overflow: hidden;
+            z-index: 10;
+            border-right: 3px solid #C5A028; /* Bordure dorée */
+        }
+
+        .comparison-range {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: ew-resize;
+            z-index: 20;
+            margin: 0;
+        }
+
+        /* Curseur personnalisé pour le slider */
+        .slider-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%; /* Position initiale */
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background-color: #C5A028;
+            border: 3px solid #FDFBF7;
+            border-radius: 50%;
+            z-index: 30;
+            pointer-events: none; /* L'input range gère les événements */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .slider-handle::before, .slider-handle::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+        }
+        
+        .slider-handle::before {
+            border-right: 8px solid #FDFBF7;
+            left: 8px;
+        }
+        
+        .slider-handle::after {
+            border-left: 8px solid #FDFBF7;
+            right: 8px;
+        }
+
+    </style>
+</head>
+
+<body class="font-sans text-htm-dark bg-htm-pearl antialiased selection:bg-htm-gold selection:text-white">
+
+    <nav class="fixed w-full z-50 transition-all duration-500" id="navbar">
+        <div class="absolute inset-0 bg-white/90 backdrop-blur-md border-b border-white/20 shadow-sm transition-opacity duration-300 opacity-0"
+            id="nav-bg"></div>
+        <div class="max-w-screen-2xl mx-auto px-6 relative">
+            <div class="flex justify-between items-center h-24">
+                <div class="flex-shrink-0 flex items-center group cursor-pointer z-10">
+                    <a href="#" class="text-center relative">
+                        <span
+                            class="block font-script text-5xl text-htm-gold tracking-wide group-hover:scale-105 transition-transform duration-500">HTM</span>
+                        <span
+                            class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 text-[10px] tracking-[0.3em] text-htm-dark font-sans uppercase w-full text-center opacity-80">Beauty Lounge</span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex space-x-12 items-center z-10">
+                    <a href="#salon"
+                        class="text-htm-dark hover:text-htm-gold transition-colors duration-300 font-sans text-xs tracking-[0.2em] uppercase relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[1px] after:bg-htm-gold after:transition-all after:duration-300 hover:after:w-full">Le
+                        Salon</a>
+                    <a href="#prestations"
+                        class="text-htm-dark hover:text-htm-gold transition-colors duration-300 font-sans text-xs tracking-[0.2em] uppercase relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[1px] after:bg-htm-gold after:transition-all after:duration-300 hover:after:w-full">Carte
+                        des Soins</a>
+                    <a href="#contact"
+                        class="border border-htm-dark text-htm-dark px-8 py-3 hover:bg-htm-dark hover:text-white transition-all duration-500 font-sans text-xs tracking-[0.2em] uppercase">Réserver</a>
+                </div>
+
+                <div class="md:hidden flex items-center z-10">
+                    <button class="text-htm-dark hover:text-htm-gold focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1624641523450-48f074744474?q=80&w=1950&auto=format&fit=crop"
+                alt="Femme cheveux lisses"
+                class="w-full h-full object-cover scale-105 animate-[pulse_10s_ease-in-out_infinite]">
+            <div class="absolute inset-0 bg-dark-gradient"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 w-full max-w-5xl mx-auto mt-20">
+            <div class="overflow-hidden mb-2">
+                <h2 class="text-htm-gold font-script text-6xl md:text-8xl animate-fade-up">Révélez votre éclat</h2>
+            </div>
+
+            <div class="relative py-4">
+                <h1
+                    class="text-white font-serif text-6xl md:text-9xl tracking-tight leading-none animate-fade-up delay-200 mix-blend-overlay opacity-90">
+                    HTM BEAUTY
+                </h1>
+                <span
+                    class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-transparent text-6xl md:text-9xl font-serif tracking-tight leading-none stroke-text animate-fade-up delay-300 border-text">
+                    HTM BEAUTY
+                </span>
+            </div>
+
+            <p
+                class="text-gray-200 text-lg md:text-xl font-sans font-light tracking-wide max-w-xl mx-auto mt-8 mb-12 animate-fade-up delay-500 border-l border-htm-gold pl-6 text-left">
+                Votre nouvel écrin de beauté à Saint-Denis. <br>
+                Spécialiste du lissage sur-mesure et du soin profond.
+            </p>
+
+            <div class="animate-fade-up delay-700">
+                <a href="https://wa.me/33753125001" target="_blank"
+                    class="group relative inline-flex items-center justify-center px-12 py-4 overflow-hidden font-sans font-medium tracking-widest text-white transition duration-300 ease-out border border-white/30 rounded-full hover:border-htm-gold">
+                    <span
+                        class="absolute inset-0 flex items-center justify-center w-full h-full text-htm-dark duration-300 -translate-x-full bg-htm-gold group-hover:translate-x-0 ease">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                    </span>
+                    <span
+                        class="absolute flex items-center justify-center w-full h-full text-white transition-all duration-300 transform group-hover:translate-x-full ease">PRENDRE RDV</span>
+                    <span class="relative invisible">PRENDRE RDV</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="salon" class="py-32 bg-htm-pearl overflow-hidden">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center relative">
+                <div class="md:col-span-5 relative z-10 md:pl-12 order-2 md:order-1">
+                    <span
+                        class="text-htm-gold font-sans text-xs tracking-[0.3em] uppercase block mb-4">L'Esprit HTM</span>
+                    <h2 class="text-5xl md:text-6xl text-htm-dark font-serif mb-8 leading-tight">
+                        Convivialité <br>
+                        <span class="italic text-gray-400">& Expertise</span>
+                    </h2>
+                    <div class="space-y-6 text-gray-600 font-sans font-light leading-relaxed text-lg">
+                        <p>
+                            Bienvenue chez <strong class="text-htm-dark font-medium">HTM Beauty Lounge</strong>, fondé par Hatouma.
+                            Une adresse confidentielle pensée pour vous.
+                        </p>
+                        <p>
+                            Laissez le stress à la porte et profitez d'un moment suspendu. Dans notre atmosphère chaleureuse et nos fauteuils "bubble", chaque détail est conçu pour votre confort pendant que nous sublimons vos cheveux.
+                        </p>
+                    </div>
+
+                    <div class="mt-12 flex items-center space-x-8">
+                        <div class="text-center">
+                            <span class="block font-serif text-3xl text-htm-gold">01</span>
+                            <span class="text-xs uppercase tracking-widest text-gray-400">Diagnostic</span>
+                        </div>
+                        <div class="w-px h-12 bg-gray-200"></div>
+                        <div class="text-center">
+                            <span class="block font-serif text-3xl text-htm-gold">02</span>
+                            <span class="text-xs uppercase tracking-widest text-gray-400">Soin</span>
+                        </div>
+                        <div class="w-px h-12 bg-gray-200"></div>
+                        <div class="text-center">
+                            <span class="block font-serif text-3xl text-htm-gold">03</span>
+                            <span class="text-xs uppercase tracking-widest text-gray-400">Résultat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-7 relative order-1 md:order-2">
+                    <div class="relative">
+                        <div
+                            class="absolute -top-10 -right-10 w-64 h-64 bg-htm-sand rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob">
+                        </div>
+                        <div
+                            class="absolute -bottom-10 -left-10 w-64 h-64 bg-htm-gold/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000">
+                        </div>
+
+                        <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?q=80&w=1200&auto=format&fit=crop"
+                            alt="Intérieur salon beige"
+                            class="relative z-10 w-full h-[600px] object-cover hover:scale-105 transition-all duration-1000 ease-out shadow-2xl reveal-img active rounded-lg">
+
+                        <div class="absolute -bottom-12 -left-12 z-20 glass-panel p-8 max-w-xs hidden md:block rounded-lg">
+                            <p class="font-script text-3xl text-htm-dark mb-2">"L'excellence pour toutes."</p>
+                            <p class="font-sans text-xs uppercase tracking-widest text-gray-500 text-right">— Hatouma</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="prestations" class="py-32 bg-white relative">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="text-center mb-24">
+                <span class="text-htm-gold font-script text-4xl">Tarifs</span>
+                <h2 class="text-5xl text-htm-dark font-serif mt-4">La Carte des Soins</h2>
+                <p class="mt-4 text-gray-500 font-sans italic">Le petit plus : Coupe des pointes pour +5€ seulement</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="group relative bg-white border border-gray-100 p-10 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 rounded-lg">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-htm-gold transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+                    <h3 class="text-3xl text-htm-dark font-serif mb-2">Lissage Karité</h3>
+                    <p class="text-xs uppercase tracking-widest text-gray-400 mb-6">Soin Nourrissant</p>
+                    
+                    <ul class="space-y-4 font-sans font-light text-gray-600 mb-8">
+                        <li class="flex justify-between border-b border-gray-100 pb-2">
+                            <span>Cheveux Courts</span>
+                            <span class="font-medium text-htm-dark">70€</span>
+                        </li>
+                        <li class="flex justify-between border-b border-gray-100 pb-2">
+                            <span>Cheveux Mi-longs</span>
+                            <span class="font-medium text-htm-dark">80€</span>
+                        </li>
+                        <li class="flex justify-between border-b border-gray-100 pb-2">
+                            <span>Cheveux Longs</span>
+                            <span class="font-medium text-htm-dark">90€</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/33753125001" target="_blank" class="block w-full py-3 text-center border border-htm-gold text-htm-gold hover:bg-htm-gold hover:text-white transition-colors uppercase text-xs tracking-widest">
+                        Choisir
+                    </a>
+                </div>
+
+                <div class="group relative bg-htm-dark text-white p-10 hover:shadow-xl transition-all duration-500 rounded-lg transform md:scale-110 z-10">
+                    <div class="absolute top-4 right-4 text-htm-gold">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h3 class="text-3xl font-serif mb-2 text-white">Lissage Tanin</h3>
+                    <p class="text-xs uppercase tracking-widest text-gray-400 mb-6">Lissage Intense & Organique</p>
+                    
+                    <ul class="space-y-4 font-sans font-light text-gray-300 mb-8">
+                        <li class="flex justify-between border-b border-gray-700 pb-2">
+                            <span>Cheveux Courts</span>
+                            <span class="font-medium text-htm-gold">80€</span>
+                        </li>
+                        <li class="flex justify-between border-b border-gray-700 pb-2">
+                            <span>Cheveux Mi-longs</span>
+                            <span class="font-medium text-htm-gold">90€</span>
+                        </li>
+                        <li class="flex justify-between border-b border-gray-700 pb-2">
+                            <span>Cheveux Longs</span>
+                            <span class="font-medium text-htm-gold">100€</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/33753125001" target="_blank" class="block w-full py-3 text-center bg-htm-gold text-white hover:bg-white hover:text-htm-dark transition-colors uppercase text-xs tracking-widest">
+                        Choisir
+                    </a>
+                </div>
+
+                <div class="group relative bg-white border border-gray-100 p-10 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 rounded-lg">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-htm-gold transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+                    <h3 class="text-3xl text-htm-dark font-serif mb-2">Soin Botox</h3>
+                    <p class="text-xs uppercase tracking-widest text-gray-400 mb-6">Réparation Profonde</p>
+                    
+                    <div class="flex items-center justify-center h-24 mb-6">
+                        <span class="text-5xl font-serif text-htm-gold">50€</span>
+                    </div>
+                    <p class="text-center text-gray-500 font-sans font-light text-sm mb-8">
+                        Tarif unique peu importe la longueur.<br>Idéal pour redonner vie à vos cheveux.
+                    </p>
+
+                    <a href="https://wa.me/33753125001" target="_blank" class="block w-full py-3 text-center border border-htm-gold text-htm-gold hover:bg-htm-gold hover:text-white transition-colors uppercase text-xs tracking-widest">
+                        Choisir
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galerie" class="py-32 bg-htm-pearl">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-16">
+                <div>
+                    <span class="text-htm-gold font-script text-3xl">Journal</span>
+                    <h2 class="text-4xl text-htm-dark font-serif mt-2">Avant - Après</h2>
+                    <p class="mt-4 text-gray-500 font-sans italic max-w-md">Glissez pour révéler la transformation et la brillance de nos lissages.</p>
+                </div>
+                <a href="https://www.instagram.com/htm_beauty_lounge/" target="_blank"
+                    class="hidden md:block text-xs uppercase tracking-widest border-b border-htm-gold pb-1 hover:text-htm-gold transition">
+                    <i class="fa-brands fa-instagram mr-2"></i>Voir plus sur Instagram
+                </a>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="comparison-slider shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
+                         alt="Cheveux lisses après soin"
+                         class="object-cover w-full h-full">
+                         <span class="absolute top-4 right-4 bg-htm-gold text-white px-4 py-1 text-xs uppercase tracking-widest z-20">Après</span>
+
+                    <div class="comparison-before absolute top-0 left-0 h-full w-1/2 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
+                             alt="Cheveux bouclés avant soin"
+                             class="object-cover w-full h-full"
+                             style="width: 200%;"> <span class="absolute top-4 left-4 bg-htm-dark text-white px-4 py-1 text-xs uppercase tracking-widest">Avant</span>
+                    </div>
+
+                    <input type="range" min="0" max="100" value="50" class="comparison-range" id="sliderRange">
+
+                    <div class="slider-handle" id="sliderHandle"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-htm-dark text-white pt-24 pb-12">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16">
+
+                <div class="md:col-span-2">
+                    <span class="font-script text-6xl text-htm-gold mb-6 block">HTM</span>
+                    <p class="text-gray-400 font-sans font-light mb-8 max-w-sm leading-relaxed">
+                        L'art du lissage à Saint-Denis.<br>
+                        Contactez Hatouma pour un diagnostic personnalisé.
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="https://www.instagram.com/htm_beauty_lounge/" target="_blank"
+                            class="text-gray-400 hover:text-htm-gold transition text-2xl"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.snapchat.com/add/hatoumaaaa.d" target="_blank"
+                            class="text-gray-400 hover:text-htm-gold transition text-2xl"><i class="fa-brands fa-snapchat"></i></a>
+                         <a href="https://wa.me/33753125001" target="_blank"
+                            class="text-gray-400 hover:text-htm-gold transition text-2xl"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-serif text-white mb-8 italic">Horaires</h3>
+                    <ul class="space-y-4 text-gray-400 font-sans font-light text-sm">
+                        <li class="flex justify-between border-b border-gray-800 pb-2"><span>Lun - Sam</span>
+                            <span>10h00 - 19h00</span></li>
+                        <li class="flex justify-between border-b border-gray-800 pb-2"><span>Dimanche</span>
+                            <span>Fermé</span></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-serif text-white mb-8 italic">Nous trouver</h3>
+                    <p class="text-gray-400 font-sans font-light text-sm mb-6 leading-relaxed">
+                        12 Rue de la République<br>
+                        93200 Saint-Denis
+                    </p>
+                    <a href="tel:+33753125001" class="text-htm-gold text-xl font-serif mb-6 block hover:text-white transition">07 53 12 50 01</a>
+                    <a href="https://wa.me/33753125001"
+                        class="inline-block border border-gray-700 px-6 py-3 text-xs uppercase tracking-widest hover:bg-white hover:text-htm-dark transition-all duration-300">
+                        Prendre RDV (WhatsApp)
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="mt-16 w-full h-64 grayscale opacity-80 hover:grayscale-0 transition-all duration-500 rounded-lg overflow-hidden">
+                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2621.5835677592!2d2.3550!3d48.9360!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66eb071f07f3d%3A0x62915857e4e08216!2sSaint-Denis!5e0!3m2!1sfr!2sfr!4v1620000000000!5m2!1sfr!2sfr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <div
+                class="border-t border-gray-800 mt-10 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-600 text-xs font-sans uppercase tracking-widest">
+                <span>© 2025 HTM Beauty Lounge.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navBg = document.getElementById('nav-bg');
+            if (window.scrollY > 50) {
+                navBg.classList.remove('opacity-0');
+            } else {
+                navBg.classList.add('opacity-0');
+            }
+        });
+
+        // Simple Reveal on Scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-img').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Script pour le Slider Avant/Après
+        const sliderRange = document.getElementById('sliderRange');
+        const beforeImage = document.querySelector('.comparison-before');
+        const sliderHandle = document.getElementById('sliderHandle');
+
+        sliderRange.addEventListener('input', (e) => {
+            const sliderPos = e.target.value;
+            // Met à jour la largeur de l'image avant
+            beforeImage.style.width = `${sliderPos}%`;
+            // Met à jour la position du curseur visuel
+            sliderHandle.style.left = `${sliderPos}%`;
+        });
+    </script>
+</body>
+
+</html>
+```

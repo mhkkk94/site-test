@@ -1,0 +1,69 @@
+You are an expert Front-End Web Developer acting as a Senior UI/UX Designer.
+
+**YOUR TASK:**
+Code a complete, high-performance **One-Page Restaurant Website** for "MAMAGAYA".
+The output must be a **SINGLE HTML FILE** containing the HTML structure and the **Tailwind CSS** styling (load Tailwind via CDN). No external CSS files.
+
+**BRAND IDENTITY:**
+- **Name:** MAMAGAYA
+- **Colors:** Primary Red (#D6001C), White, Black, Warm Beige accents.
+- **Vibe:** Welcoming, Family & Friends, "Eat & Play" concept.
+- **Unique Selling Point:** Homemade food + Board Games available (Ping-pong, Uno, Connect 4) + Open Late (until 01:00 AM).
+
+**TECHNICAL STACK:**
+- **Framework:** HTML5
+- **Styling:** Tailwind CSS (Script: <script src="https://cdn.tailwindcss.com"></script>)
+- **Icons:** FontAwesome (CDN).
+- **Fonts:** Google Fonts (use 'Poppins' for headings, 'Inter' for body).
+- **Layout:** Mobile-First, Responsive.
+
+**CONTENT SECTIONS (Order & Details):**
+
+1.  **Sticky Header:**
+    - Logo (use placeholder text "MAMAGAYA" in Red if no image URL, or `[LOGO_URL]`).
+    - Nav: La Carte, Le Concept, Accès.
+    - CTA: "01 23 45 67 89" (Phone icon).
+
+2.  **Hero Section:**
+    - Background: High-quality food image or dark aesthetic with warm lights.
+    - Headline: "LE QG DES BONS VIVANTS"
+    - Subheadline: "Cuisine Maison • Terrasse • Jeux de Société • Ouvert jusqu'à 01h00"
+    - Buttons: [Voir le Menu] (Primary Red), [Itinéraire] (Outline White).
+
+3.  **Concept Section ("Manger & S'amuser"):**
+    - Text: "Chez Mamagaya, on ne fait pas que manger. Profitez de nos jeux (Ping-pong, Uno, Puissance 4) en attendant votre commande. En famille ou entre amis, l'ambiance est garantie."
+    - Icons/Visuals representing games and food.
+
+4.  **Menu Section (Use Tabs or Accordion):**
+    *Populate with this REAL DATA from the menu:*
+    - **Brasserie (Plats):**
+      - Escalope Forestière (14.90€) - Crème champignon.
+      - Escalope Boursin (14.90€).
+      - Le Cordon Bleu Maison (14.90€).
+      - Lasagne Maison (14.50€) - *Tag: "Best Seller"*.
+    - **Burgers & Sandwichs:**
+      - Triple Cheese Burger (9.40€).
+      - Mega Bacon Bœuf (10.90€).
+      - Sandwich Escalope du Chef (9.90€).
+      - Tacos (Chiken, Steak, Cordon Bleu) à 9.90€.
+    - **Desserts (Fait Maison):**
+      - Tiramisu (Speculoos, Nutella, Kinder White) - 3.50€.
+      - Churros.
+    - **Boissons:**
+      - Smoothies Maison, Mojito sans alcool, Sodas (1.50€).
+
+5.  **Social Proof / Ambiance:**
+    - Mention: "Rejoignez la famille sur les réseaux !"
+    - Buttons: Instagram (@mamagayacantine), TikTok (@mamagaya0).
+
+6.  **Footer (Infos):**
+    - **Horaires:** Ouvert 7j/7 de 11h00 à 01h00.
+    - **Adresses:** (Link the button to: https://share.google/8W4Ai78GWysAX4P6l).
+    - **Copyright:** © 2024 Mamagaya.
+
+**IMAGES INSTRUCTIONS:**
+- Use high-quality Unsplash source URLs for images.
+- Keywords to use: `source.unsplash.com/featured/?burger`, `?lasagna`, `?restaurant-terrace`, `?board-games`, `?tiramisu`.
+
+**EXECUTION:**
+Write the full, clean code now. Ensure the design is polished, modern, and appetizing.
